@@ -34,6 +34,17 @@
       "type": "local",
       "command": ["npx", "-y", "@playwright/mcp@latest"],
       "enabled": true
+    },
+    "mysql": {
+      "type": "local",
+      "command": ["npx", "-y", "@imrieul/mysql-mcp-server"],
+      "environment": {
+        "MYSQL_HOST": "192.168.12.222",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "rootpassword",
+        "MYSQL_DATABASE": "vnovel_db"
+      }
     }
   },
   "agent": {
