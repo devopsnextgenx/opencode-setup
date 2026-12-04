@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama-local/gemma-4-26b-a4b-it-q4_0",
-  "small_model": "llama-local/gemma-4-e2b",
+  "model": "llama-local/qwen4-35b-a3b-ud-iq4_xs",
+  "small_model": "llama-local/qwen4-35b-a3b-ud-iq4_xs-nothink",
   "mcp": {
     "filesystem": {
       "type": "local",
@@ -51,14 +51,14 @@
     "refactorer": {
       "description": "Refactors code for better structure and readability",
       "mode": "subagent",
-      "model": "llama-local/gemma-4-26b-a4b-it-q4_0",
+      "model": "llama-local/qwen4-35b-a3b-ud-iq4_xs",
       "prompt": "{file:./prompts/refactorer.txt}",
       "permission": { "edit": "deny" }
     },
     "reviewer": {
       "description": "Reviews code for best practices and potential issues",
       "mode": "subagent",
-      "model": "llama-local/gemma-4-e2b",
+      "model": "llama-local/qwen4-35b-a3b-ud-iq4_xs-nothink",
       "prompt": "{file:./prompts/reviewer.txt}",
       "permission": { "edit": "deny" }
     },
@@ -124,6 +124,20 @@
         "baseURL": "http://192.168.12.211:9874/v1"
       },
       "models": {
+        "qwen4-35b-a3b-ud-iq4_xs": {
+          "name": "Qwen4-35B-A3B-UD-IQ4_XS",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "qwen4-35b-a3b-ud-iq4_xs-nothink": {
+          "name": "Qwen4-35B-A3B-UD-IQ4_XS-nothink",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
         "unseen-gemma-4-26b-nsfw-q4_k_m": {
           "name": "UNSEEN_Gemma_4_26B_NSFW_Q4_K_M",
           "limit": {
