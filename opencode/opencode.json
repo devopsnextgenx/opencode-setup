@@ -138,6 +138,13 @@
             "output": 16384
           }
         },
+        "qwen4-35b-a3b-ud-q3_k_xl": {
+          "name": "qwen4-35b-a3b-ud-q3_k_xl",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
         "qwen4-35b-a3b-ud-iq4_xs": {
           "name": "qwen4-35b-a3b-ud-iq4_xs",
           "limit": {
