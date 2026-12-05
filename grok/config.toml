@@ -2,34 +2,57 @@
 # scripts/install_grok.sh copies this file to ~/.grok/config.toml.
 # A project .grok/config.toml only loads mcp_servers, plugins, permission,
 # env, and [mcp] max_output_bytes. Models and UI belong in the user file.
+#
+# The server runs llama-server in router mode, so each `model` value must
+# exactly match a section name in models.ini. The router loads that model on
+# demand (about 1 minute on a cold start), then unloads it after
+# sleep-idle-seconds.
 
 [models]
-default = "legion"
-max_completion_tokens = 4096
+default = "qwen4-35b-a3b-ud-iq4_xs"
+max_completion_tokens = 8192
 
-[model.legion64k]
-model = "legion"
-base_url = "http://192.168.12.211:9874/v1"
-name = "legion (ROCm) 64k"
-api_backend = "chat_completions"
-context_window = 65536
-max_completion_tokens = 4096
+# --- Qwen4 35B A3B (main model) -------------------------------------------
+# Context here must not exceed ctx-size in the models.ini section (32768).
+# To get 64k, raise ctx-size there first and then change context_window here.
 
-[model.legion128k]
-model = "legion"
+[model.qwen4-35b-a3b-ud-iq4_xs]
+model = "qwen4-35b-a3b-ud-iq4_xs"
 base_url = "http://192.168.12.211:9874/v1"
-name = "legion (ROCm) 128k"
-api_backend = "chat_completions"
-context_window = 131072
-max_completion_tokens = 4096
-
-[model.legion256k]
-model = "legion"
-base_url = "http://192.168.12.211:9874/v1"
-name = "legion (ROCm) 256k"
+name = "Qwen4 35B-A3B IQ4_XS (ROCm) 32k"
 api_backend = "chat_completions"
 context_window = 262144
-max_completion_tokens = 4096
+max_completion_tokens = 8192
+
+[model.qwen4-35b-a3b-ud-q3_k_xl]
+model = "qwen4-35b-a3b-ud-q3_k_xl"
+base_url = "http://192.168.12.211:9874/v1"
+name = "Qwen4 35B-A3B Q3_K_XL (ROCm) 32k"
+api_backend = "chat_completions"
+context_window = 262144
+max_completion_tokens = 8192
+
+# --- Qwen3.6 35B A3B (long-context option) --------------------------------
+# These inherit ctx-size = 262144 from the [*] section of models.ini.
+
+[model.qwen3.6-35b-a3b-ud-q3_k_m]
+model = "qwen3.6-35b-a3b-ud-q3_k_m"
+base_url = "http://192.168.12.211:9874/v1"
+name = "Qwen3.6 35B-A3B (ROCm) 64k"
+api_backend = "chat_completions"
+context_window = 262144
+max_completion_tokens = 8192
+
+# --- Qwen3.6 35B A3B Uncensored (HauhauCS Aggressive, Q4_K_M) --------------
+# Inherits ctx-size = 262144 from the [*] section of models.ini.
+
+[model.hauhaucs-qwen36]
+model = "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m"
+base_url = "http://192.168.12.211:9874/v1"
+name = "Qwen3.6 35B-A3B Uncensored Q4_K_M (ROCm) 256k"
+api_backend = "chat_completions"
+context_window = 262144
+max_completion_tokens = 8192
 
 [ui]
 show_thinking_blocks = true
@@ -54,5 +77,5 @@ enabled = true
 OPENCODE_BROWSER_RUNTIME = "auto-update"
 
 [subagents.models]
-reviewer = "legion"
-refactorer = "legion"
+reviewer = "qwen4-35b-a3b-ud-iq4_xs"
+refactorer = "qwen4-35b-a3b-ud-iq4_xs"
