@@ -117,6 +117,20 @@
   },
   "plugins": ["/home/kira/.config/opencode/plugins/file-tree"],
   "provider": {
+    "victus": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Victus",
+      "options": {
+        "baseURL": "http://192.168.12.222:9876/v1",
+        "apiKey": "{env:STRATA_API_KEY}"
+      },
+      "models": {
+        "qwen4-35b-a3b-compact": {
+          "name": "qwen4-35b-a3b-compact",
+          "limit": { "context": 262144, "output": 16384 }
+        }
+      }
+    },
     "strata": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Strata",
