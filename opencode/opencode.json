@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama-local/qwen3.6-35b-a3b-ud-q3_k_m",
-  "small_model": "llama-local/qwen3.6-35b-a3b-ud-q3_k_m",
+  "model": "llama-local/qwen4-35b-a3b-ud-iq4_xs",
+  "small_model": "llama-local/qwen4-35b-a3b-ud-iq4_xs",
   "mcp": {
     "filesystem": {
       "type": "local",
@@ -124,10 +124,17 @@
         "baseURL": "http://192.168.12.211:9874/v1"
       },
       "models": {
-        "qwen3.6-35b-a3b-ud-q3_k_m": {
-          "name": "qwen3.6-35b-a3b-ud-q3_k_m",
+        "qwen4-35b-a3b-ud-iq4_xs": {
+          "name": "qwen4-35b-a3b-ud-iq4_xs",
           "limit": {
-            "context": 262144,
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m": {
+          "name": "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m",
+          "limit": {
+            "context": 131072,
             "output": 16384
           }
         },
@@ -145,10 +152,10 @@
             "output": 16384
           }
         },
-        "qwen4-35b-a3b-ud-iq4_xs": {
-          "name": "qwen4-35b-a3b-ud-iq4_xs",
+        "qwen3.6-35b-a3b-ud-q3_k_m": {
+          "name": "qwen3.6-35b-a3b-ud-q3_k_m",
           "limit": {
-            "context": 131072,
+            "context": 262144,
             "output": 16384
           }
         }
