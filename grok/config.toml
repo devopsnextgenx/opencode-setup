@@ -10,16 +10,13 @@
 
 [models]
 default = "qwen4-35b-a3b-ud-iq4_xs"
+name = "Qwen4 35B-A3B IQ4_XS"
 max_completion_tokens = 8192
-
-# --- Qwen4 35B A3B (main model) -------------------------------------------
-# Context here must not exceed ctx-size in the models.ini section (32768).
-# To get 64k, raise ctx-size there first and then change context_window here.
 
 [model.qwen4-35b-a3b-ud-iq4_xs]
 model = "qwen4-35b-a3b-ud-iq4_xs"
 base_url = "http://192.168.12.211:9874/v1"
-name = "Qwen4 35B-A3B IQ4_XS (ROCm) 32k"
+name = "Qwen4 35B-A3B IQ4_XS"
 api_backend = "chat_completions"
 context_window = 262144
 max_completion_tokens = 8192
@@ -27,44 +24,49 @@ max_completion_tokens = 8192
 [model.qwen4-35b-a3b-ud-q3_k_xl]
 model = "qwen4-35b-a3b-ud-q3_k_xl"
 base_url = "http://192.168.12.211:9874/v1"
-name = "Qwen4 35B-A3B Q3_K_XL (ROCm) 32k"
+name = "Qwen4 35B-A3B Q3_K_XL"
 api_backend = "chat_completions"
 context_window = 262144
 max_completion_tokens = 8192
-
-# --- Qwen3.6 35B A3B (long-context option) --------------------------------
-# These inherit ctx-size = 262144 from the [*] section of models.ini.
 
 [model.qwen3.6-35b-a3b-ud-q3_k_m]
 model = "qwen3.6-35b-a3b-ud-q3_k_m"
 base_url = "http://192.168.12.211:9874/v1"
-name = "Qwen3.6 35B-A3B (ROCm) 64k"
+name = "Qwen3.6 35B-A3B"
 api_backend = "chat_completions"
 context_window = 262144
 max_completion_tokens = 8192
 
-# --- Qwen3.6 35B A3B Uncensored (HauhauCS Aggressive, Q4_K_M) --------------
-# Inherits ctx-size = 262144 from the [*] section of models.ini.
-
 [model.hauhaucs-qwen36]
 model = "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m"
 base_url = "http://192.168.12.211:9874/v1"
-name = "Qwen3.6 35B-A3B Uncensored Q4_K_M (ROCm) 256k"
+name = "Qwen3.6 35B-A3B Uncensored Q4_K_M"
 api_backend = "chat_completions"
 context_window = 262144
 max_completion_tokens = 8192
 
 [ui]
 show_thinking_blocks = true
+auto_light_theme = "tokyonight"
+show_timeline = true
+multiline_default = true
 
 [mcp_servers.filesystem]
 command = "npx"
-args = ["-y", "@modelcontextprotocol/server-filesystem", "/home/admn/git", "/home/shared"]
+args = [
+    "-y",
+    "@modelcontextprotocol/server-filesystem",
+    "/home/admn/git",
+    "/home/shared",
+]
 enabled = true
 
 [mcp_servers.chrome-devtools]
 command = "npx"
-args = ["-y", "chrome-devtools-mcp@latest"]
+args = [
+    "-y",
+    "chrome-devtools-mcp@latest",
+]
 enabled = true
 
 [mcp_servers.browse]
@@ -79,3 +81,11 @@ OPENCODE_BROWSER_RUNTIME = "auto-update"
 [subagents.models]
 reviewer = "qwen4-35b-a3b-ud-iq4_xs"
 refactorer = "qwen4-35b-a3b-ud-iq4_xs"
+
+[marketplace]
+default_skills_installs_purged = true
+official_marketplace_auto_installed = true
+
+[[marketplace.sources]]
+name = "xAI Official"
+git = "https://github.com/xai-org/plugin-marketplace.git"
