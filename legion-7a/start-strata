@@ -1,0 +1,3 @@
+#!/bin/bash
+export STRATA_API_KEY="sk-strata-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+strata launch --access lan --api-key-env STRATA_API_KEY --preset qwen4

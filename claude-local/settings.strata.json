@@ -1,0 +1,22 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://legion-7a.local:9876",
+    "ANTHROPIC_AUTH_TOKEN": "sk-strata-xxxxxxxxxxxxxxxxxxxx",
+
+    "ANTHROPIC_MODEL": "qwen4-strata",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "qwen4-strata",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen4-strata",
+    "ANTHROPIC_SMALL_FAST_MODEL": "qwen4-strata",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "16384",
+
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "API_TIMEOUT_MS": "3000000"
+  },
+  "tui": "fullscreen",
+  "theme": "dark",
+  "editorMode": "normal",
+  "verbose": true
+}

@@ -9,8 +9,17 @@
 # sleep-idle-seconds.
 
 [models]
-default = "qwen4-35b-a3b-ud-iq4_xs"
-name = "Qwen4 35B-A3B IQ4_XS"
+default = "qwen4-strata"
+name = "Qwen4-35B-A3B-Compact.strata"
+max_completion_tokens = 8192
+
+[model.qwen4-strata]
+model = "Qwen4-35B-A3B-Compact.strata"
+base_url = "http://192.168.12.211:9876/v1"
+name = "Qwen4-35B-A3B-Compact.strata"
+api_key = ""
+api_backend = "chat_completions"
+context_window = 262144
 max_completion_tokens = 8192
 
 [model.qwen4-35b-a3b-ud-iq4_xs]
