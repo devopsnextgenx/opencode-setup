@@ -117,6 +117,20 @@
   },
   "plugins": ["/home/kira/.config/opencode/plugins/file-tree"],
   "provider": {
+    "strata": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strata",
+      "options": {
+        "baseURL": "http://192.168.12.211:9876/v1",
+        "apiKey": "{env:STRATA_API_KEY}"
+      },
+      "models": {
+        "qwen4-strata": {
+          "name": "qwen4-35b-a3b-compact",
+          "limit": { "context": 262144, "output": 16384 }
+        }
+      }
+    },
     "llama-local": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "llama.cpp ROCm - Local",
