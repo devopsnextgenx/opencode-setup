@@ -1,3 +1,28 @@
 #!/bin/bash
+
+MODEL_ARG="${1:-qwen4}"
+ESP_MODE="${2:-on}"
+
+case "$MODEL_ARG" in
+  qwen4|qwen4-a3b|launch-qwen4-a3b)
+    PROFILE="launch-qwen4-a3b"
+    ;;
+  qwen36|qwen3|qwen3.6|qwen3-6|launch-qwen3-6)
+    PROFILE="launch-qwen3-6"
+    ;;
+  *)
+    # Default fallback to launch-qwen4-a3b for unrecognized arguments
+    PROFILE="launch-qwen4-a3b"
+    ;;
+esac
+
 export STRATA_API_KEY="sk-strata-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-strata launch --access lan --api-key-env STRATA_API_KEY --preset qwen4
+
+echo "Launching profile: $PROFILE (arg: $MODEL_ARG)"
+strata launch \
+  --access lan \
+  --api-key-env STRATA_API_KEY \
+  --profile "$PROFILE" \
+  --kv int8 \
+  --experimental-speed-projection "$ESP_MODE" \
+  --port 9876
