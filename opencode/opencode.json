@@ -159,13 +159,6 @@
             "output": 16384
           }
         },
-        "qwen4-35b-a3b-ud-iq4_xs": {
-          "name": "qwen4-35b-a3b-ud-iq4_xs",
-          "limit": {
-            "context": 131072,
-            "output": 16384
-          }
-        },
         "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m": {
           "name": "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m",
           "limit": {
@@ -173,8 +166,15 @@
             "output": 16384
           }
         },
-        "unseen-gemma-4-26b-nsfw-q4_k_m": {
-          "name": "unseen-gemma-4-26b-nsfw-q4_k_m",
+        "qwen4-35b-a3b-gsq-rco": {
+          "name": "qwen4-35b-a3b-gsq-rco",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "huihui-qwen4-35b-a3b-abliterated-iq4_xs": {
+          "name": "huihui-qwen4-35b-a3b-abliterated-iq4_xs",
           "limit": {
             "context": 131072,
             "output": 16384
@@ -182,6 +182,20 @@
         },
         "qwen4-35b-a3b-ud-q3_k_xl": {
           "name": "qwen4-35b-a3b-ud-q3_k_xl",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "qwen4-35b-a3b-ud-iq4_xs": {
+          "name": "qwen4-35b-a3b-ud-iq4_xs",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "unseen-gemma-4-26b-nsfw-q4_k_m": {
+          "name": "unseen-gemma-4-26b-nsfw-q4_k_m",
           "limit": {
             "context": 131072,
             "output": 16384
