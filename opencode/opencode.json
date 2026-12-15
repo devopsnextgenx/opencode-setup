@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "strata/qwen-strata",
+  "model": "llama-local/qwen4-35b-a3b-gsq-rco",
   "small_model": "llama-local/qwen3.6-35b-a3b-ud-q3_k_m",
   "mcp": {
     "filesystem": {
@@ -152,6 +152,13 @@
         "baseURL": "http://192.168.12.211:9874/v1"
       },
       "models": {
+        "qwen4-35b-a3b-gsq-rco": {
+          "name": "qwen4-35b-a3b-gsq-rco",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
         "qwen3.6-35b-a3b-ud-q3_k_m": {
           "name": "qwen3.6-35b-a3b-ud-q3_k_m",
           "limit": {
@@ -161,13 +168,6 @@
         },
         "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m": {
           "name": "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m",
-          "limit": {
-            "context": 131072,
-            "output": 16384
-          }
-        },
-        "qwen4-35b-a3b-gsq-rco": {
-          "name": "qwen4-35b-a3b-gsq-rco",
           "limit": {
             "context": 131072,
             "output": 16384
