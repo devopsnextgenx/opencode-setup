@@ -131,6 +131,20 @@
         }
       }
     },
+    "tandem": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "tandem",
+      "options": {
+        "baseURL": "http://192.168.12.211:9874/v1",
+        "apiKey": "{env:HALOGEN_API_KEY}"
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "qwen4-35b-a3b",
+          "limit": { "context": 131072, "output": 16384 }
+        }
+      }
+    },
     "strata": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Strata",

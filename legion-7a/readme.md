@@ -33,6 +33,13 @@ hf download unsloth/Qwen4-35B-A3B-GGUF \
 hf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF \
   --include "*IQ3_S*" \
   --local-dir /home/shared/common/llama.cpp/models/qwen4-35b-a3b-gsq-rco
+hf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF \
+  --include "mmproj*" \
+  --local-dir /home/shared/common/llama.cpp/models/qwen4-35b-a3b-gsq-rco
+hf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf \
+  --local-dir /home/shared/common/llama.cpp/models/qwen4-35b-a3b-gsq-rco
+
+
 
 hf download huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF \
   --include "*IQ4_XS*" \

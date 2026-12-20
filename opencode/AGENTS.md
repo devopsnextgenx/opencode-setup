@@ -13,8 +13,8 @@
 ## Workflow
 - Make the smallest change that solves the task.
 - For changes touching more than 3 files, outline a plan first and wait for approval.
+- when building backend apis, always setup schema initialization step in startup if database involved
 - Never commit, push, or tag unless explicitly asked.
-- Schema changes require an Alembic migration (`alembic revision --autogenerate -m "msg"`); review it before applying.
 
 ## Agents and skills
 - Use the `@reviewer` subagent for read-only code review before finishing large changes.
