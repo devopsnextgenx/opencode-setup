@@ -1,5 +1,14 @@
 # Model download command
 
+### Agnes-3.1-flash
+
+```bash
+
+hf download qmint-ai/Agnes-3.1-Flash-GGUF \
+  --include "QM-IQ4_XS-4bitPLE/*" \
+  --local-dir /home/shared/common/llama.cpp/models/agnes-3.1-flash-gguf
+```
+
 ### Qwen3.6
 
 ```bash
@@ -13,6 +22,8 @@ hf download HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive \
   --include "mmproj-Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf" \
   --local-dir /home/shared/common/llama.cpp/models/models--hauhaucs--Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive
 ```
+
+
 ### Qwen4
 
 ```bash

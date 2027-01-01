@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama-local/qwen4-35b-a3b-gsq-rco",
-  "small_model": "llama-local/qwen3.6-35b-a3b-ud-q3_k_m",
+  "model": "legion-llama/nov-qwen4-35b-a3b-gsq-rco",
+  "small_model": "legion-llama/low-qwen4-35b-a3b-gsq-rco",
   "mcp": {
     "filesystem": {
       "type": "local",
@@ -16,7 +16,35 @@
     },
     "chrome-devtools": {
       "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "enabled": true
+    },
+    "gimp": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "gimp-mcp-plugin@latest"
+      ],
+      "environment": {
+        "GIMP_MCP_PORT": "9877",
+        "GIMP_MCP_TIMEOUT": "300"
+      },
+      "enabled": true
+    },
+    "blender": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "blender-mcp"
+      ],
+      "environment": {
+        "BLENDER_HOST": "localhost",
+        "BLENDER_PORT": "9876"
+      },
       "enabled": true
     },
     "browse": {
@@ -32,47 +60,78 @@
     },
     "playwright": {
       "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
+      ],
       "enabled": true
     },
     "mysql": {
       "type": "local",
-      "command": ["npx", "-y", "@imrieul/mysql-mcp-server"],
+      "command": [
+        "npx",
+        "-y",
+        "@imrieul/mysql-mcp-server"
+      ],
       "environment": {
         "MYSQL_HOST": "192.168.12.222",
         "MYSQL_PORT": "3306",
         "MYSQL_USER": "root",
         "MYSQL_PASSWORD": "rootpassword",
         "MYSQL_DATABASE": "vnovel_db"
+      },
+      "gimp": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "gimp3-mcp"
+        ],
+        "enabled": true
       }
+    },
+    "gitnexus": {
+      "type": "local",
+      "command": [
+        "/home/kira/.npm/_npx/5e786f48223a616c/node_modules/.bin/gitnexus",
+        "mcp"
+      ]
     }
   },
   "agent": {
     "refactorer": {
       "description": "Refactors code for better structure and readability",
       "mode": "subagent",
-      "model": "llama-local/qwen3.6-35b-a3b-ud-q3_k_m",
+      "model": "legion-llama/nov-agent-venus-35b-a3b",
       "prompt": "{file:./prompts/refactorer.txt}",
-      "permission": { "edit": "deny" }
+      "permission": {
+        "edit": "deny"
+      }
     },
     "reviewer": {
       "description": "Reviews code for best practices and potential issues",
       "mode": "subagent",
-      "model": "llama-local/qwen3.6-35b-a3b-ud-q3_k_m",
+      "model": "minis-ollama/qwen3.5:2b",
       "prompt": "{file:./prompts/reviewer.txt}",
-      "permission": { "edit": "deny" }
+      "permission": {
+        "edit": "deny"
+      }
     },
     "novelist": {
       "description": "Orchestrates writing a multi-chapter novel from novel.spec.yml using the novel-writer skill",
       "mode": "primary",
-      "model": "llama-local/unseen_gemma_4_26b_nsfw_q4_k_m",
+      "model": "legion-llama/nov-qwen4-35b-a3b-gsq-rco",
       "temperature": 0.7,
       "prompt": "{file:./prompts/novelist.txt}",
-      "tools": { "task": true },
+      "tools": {
+        "task": true
+      },
       "permission": {
         "edit": "allow",
         "bash": "allow",
-        "skill": { "novel-writer": "allow" },
+        "skill": {
+          "novel-writer": "allow"
+        },
         "task": {
           "*": "deny",
           "plot-agent": "allow",
@@ -83,25 +142,29 @@
     "plot-agent": {
       "description": "Generates the chapter-by-chapter plot outline for a novel from novel.spec.yml",
       "mode": "subagent",
-      "model": "llama-local/unseen_gemma_4_26b_nsfw_q4_k_m",
+      "model": "legion-llama/low-qwen4-35b-a3b-gsq-rco",
       "temperature": 0.8,
       "prompt": "{file:./prompts/plot-agent.txt}",
       "permission": {
         "edit": "allow",
         "bash": "allow",
-        "skill": { "novel-writer": "allow" }
+        "skill": {
+          "novel-writer": "allow"
+        }
       }
     },
     "chapter-writer": {
       "description": "Writes one chapter of the novel from the outline and story bible, in parts, hitting the target word count",
       "mode": "subagent",
-      "model": "llama-local/unseen_gemma_4_26b_nsfw_q4_k_m",
+      "model": "legion-llama/low-qwen4-35b-a3b-gsq-rco",
       "temperature": 0.9,
       "prompt": "{file:./prompts/chapter-writer.txt}",
       "permission": {
         "edit": "allow",
         "bash": "allow",
-        "skill": { "novel-writer": "allow" }
+        "skill": {
+          "novel-writer": "allow"
+        }
       }
     }
   },
@@ -115,37 +178,73 @@
   "session": {
     "thinking": "show"
   },
-  "plugins": ["/home/kira/.config/opencode/plugins/file-tree"],
+  "plugins": [
+    "/home/kira/.config/opencode/plugins/file-tree"
+  ],
   "provider": {
-    "victus": {
+    "victus-ollama": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Victus",
+      "name": "Ollama - victus",
       "options": {
-        "baseURL": "http://192.168.12.222:9876/v1",
-        "apiKey": "{env:STRATA_API_KEY}"
+        "baseURL": "http://192.168.12.222:11434/v1"
       },
       "models": {
-        "qwen4-35b-a3b-compact": {
-          "name": "qwen4-35b-a3b-compact",
-          "limit": { "context": 262144, "output": 16384 }
+        "gemma4:e2b": {
+          "name": "gemma4:e2b",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "qwen3.5:2b": {
+          "name": "qwen3.5:2b",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
         }
       }
     },
-    "tandem": {
+    "victus-llama": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "tandem",
+      "name": "llama.cpp ROCm - victus",
       "options": {
-        "baseURL": "http://192.168.12.211:9874/v1",
-        "apiKey": "{env:HALOGEN_API_KEY}"
+        "baseURL": "http://192.168.12.222:9874/v1"
       },
       "models": {
-        "qwen4-35b-a3b": {
-          "name": "qwen4-35b-a3b",
-          "limit": { "context": 131072, "output": 16384 }
+        "granite-4.0-h-tiny": {
+          "name": "granite-4.0-h-tiny",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
         }
       }
     },
-    "strata": {
+    "minis-ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama - minis",
+      "options": {
+        "baseURL": "http://192.168.12.199:11434/v1"
+      },
+      "models": {
+        "gemma4:e2b": {
+          "name": "gemma4:e2b",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "qwen3.5:2b": {
+          "name": "qwen3.5:2b",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "legion-strata": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Strata",
       "options": {
@@ -155,17 +254,41 @@
       "models": {
         "qwen-strata": {
           "name": "qwen-strata",
-          "limit": { "context": 262144, "output": 16384 }
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          }
         }
       }
     },
-    "llama-local": {
+    "legion-llama": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "llama.cpp ROCm - Local",
+      "name": "llama.cpp ROCm - legion",
       "options": {
         "baseURL": "http://192.168.12.211:9874/v1"
       },
       "models": {
+        "nov-agnes-3.1-flash": {
+          "name": "nov-agnes-3.1-flash",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "low-qwen4-35b-a3b-gsq-rco": {
+          "name": "low-qwen4-35b-a3b-gsq-rco",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "nov-qwen4-35b-a3b-gsq-rco": {
+          "name": "nov-qwen4-35b-a3b-gsq-rco",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
         "qwen4-35b-a3b-gsq-rco": {
           "name": "qwen4-35b-a3b-gsq-rco",
           "limit": {
@@ -173,22 +296,8 @@
             "output": 16384
           }
         },
-        "qwen3.6-35b-a3b-ud-q3_k_m": {
-          "name": "qwen3.6-35b-a3b-ud-q3_k_m",
-          "limit": {
-            "context": 262144,
-            "output": 16384
-          }
-        },
-        "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m": {
-          "name": "uncensored-hauhaucs-qwen3.6-35b-a3b-q4_k_m",
-          "limit": {
-            "context": 131072,
-            "output": 16384
-          }
-        },
-        "huihui-qwen4-35b-a3b-abliterated-iq4_xs": {
-          "name": "huihui-qwen4-35b-a3b-abliterated-iq4_xs",
+        "nov-agent-venus-35b-a3b": {
+          "name": "nov-agent-venus-35b-a3b",
           "limit": {
             "context": 131072,
             "output": 16384
@@ -207,15 +316,22 @@
             "context": 131072,
             "output": 16384
           }
-        },
-        "unseen-gemma-4-26b-nsfw-q4_k_m": {
-          "name": "unseen-gemma-4-26b-nsfw-q4_k_m",
-          "limit": {
-            "context": 131072,
-            "output": 16384
-          }
         }
       }
+    }
+  },
+  "experimental": {
+    "mcp_apps": true
+  },
+  "agents": {
+    "explore": {
+      "model": "legion-llama/nov-qwen4-35b-a3b-gsq-rco"
+    },
+    "general": {
+      "model": "ollama/gemma4:e2b"
+    },
+    "title": {
+      "model": "victus-ollama/gemma4:e2b"
     }
   }
 }
